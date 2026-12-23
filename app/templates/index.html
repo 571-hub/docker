@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Оголошення</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Оголошення</h1>
+
+  {% if created %}<p class="ok">Запис успішно додано.</p>{% endif %}
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+  <form method="post" action="/add">
+    <input name="title" placeholder="Заголовок" maxlength="{{ title_max }}" value="{{ title }}" required>
+    <textarea name="body" placeholder="Текст" required>{{ body }}</textarea>
+    <button type="submit">Додати</button>
+  </form>
+
+  {% for id, item_title, item_body, created_at in items %}
+    <article>
+      <h2>#{{ id }} {{ item_title }}</h2>
+      <p>{{ item_body }}</p>
+      <small>{{ created_at.strftime('%d.%m.%Y %H:%M') }} UTC</small>
+    </article>
+  {% endfor %}
+</body>
+</html>
